@@ -1,5 +1,7 @@
 # Imperial UI
 
+[![CI](https://github.com/KylesWilliams/imperial-ui/actions/workflows/lua.yml/badge.svg?branch=main)](https://github.com/KylesWilliams/imperial-ui/actions/workflows/lua.yml)
+
 **Development preview · v0.1.0 · MIT · Garry's Mod / GLua**
 
 A lightweight, dependency-free client-side VGUI component library for building consistent game interfaces. It provides a common theme and reusable widgets rather than forcing developers to rewrite paint functions for every panel.
@@ -42,3 +44,11 @@ Use standard VGUI docking and layout methods. The library does not send network 
 Run `lua5.1 tests/test_theme.lua` for pure theme helpers with mocks. GMod rendering, keyboard accessibility, different screen resolutions, and multiplayer behavior have not yet been verified in-game. This is a development preview, not a production-tested framework. The demo uses native tooltips and text buttons; no external font or artwork is bundled.
 
 Independent community project; not affiliated with Facepunch. No Imperial Medieval server code is included.
+
+## Imperial Open Source
+
+Companion standalone projects:
+- [imperial-model-tools](https://github.com/KylesWilliams/imperial-model-tools)
+- [imperial-devkit](https://github.com/KylesWilliams/imperial-devkit)
+
+See [TESTING.md](TESTING.md) for verified CI results and outstanding engine acceptance tests. These libraries do not require or include the private Imperial game server.
