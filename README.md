@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/KylesWilliams/imperial-ui/actions/workflows/lua.yml/badge.svg?branch=main)](https://github.com/KylesWilliams/imperial-ui/actions/workflows/lua.yml)
 
-**Development preview · v0.3.0 · MIT · Garry's Mod / GLua**
+**Development preview · v0.4.0 · MIT · Garry's Mod / GLua**
 
 A lightweight, dependency-free client-side VGUI component library for building consistent game interfaces. It provides a common theme and reusable widgets rather than forcing developers to rewrite paint functions for every panel.
 
@@ -60,3 +60,15 @@ Create `ImperialTextInput` (extends DTextEntry) and `ImperialSelect` (extends DC
 ## Settings and data controls
 
 `ImperialCheckbox`, `ImperialSlider`, `ImperialTabs` and `ImperialDataTable` wrap native DCheckBoxLabel, DNumSlider, DPropertySheet and DListView. Use native methods such as SetChecked/GetChecked, SetMinMax, OnValueChanged, AddSheet, AddColumn and AddLine. Run `imperial_ui_controls` in the client console for a second interactive showcase. Native subcontrols may retain engine-default styling; in-game rendering and event behavior remain unverified.
+
+## HUD widgets and custom palettes
+
+Register a complete palette using `ImperialUI.RegisterTheme(name,palette)` with the same color keys as the built-in dark theme. Colors are copied on registration. Select it with SetTheme. Register an opt-in client progress widget:
+
+```lua
+ImperialUI.RegisterHUD("example",{anchor="top_right",width=240,height=72},function()
+    return {label="Example progress",value=0.65}
+end)
+```
+
+Providers run at most four times per second per widget, must return a short label and finite normalized value, and can return nil to hide. Remove with RemoveHUD(id). Up to 32 widgets; anchors are independent and widgets sharing an anchor may overlap. The library does not replace the game's default HUD. Toggle a local health example with `imperial_ui_hud_demo`. Layout math is tested; actual game rendering and performance are unverified.
