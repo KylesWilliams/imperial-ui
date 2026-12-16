@@ -22,3 +22,44 @@ function UI.Mix(a,b,t)
     t = UI.Clamp01(t)
     return Color(a.r+(b.r-a.r)*t, a.g+(b.g-a.g)*t, a.b+(b.b-a.b)*t, a.a+(b.a-a.a)*t)
 end
+
+-- Truncate only at complete UTF-8 character boundaries. Invalid byte sequences
+-- terminate the valid prefix rather than reaching the renderer.
+function UI.UTF8Prefix(value, limit)
+    local text=tostring(value)
+    local max=math.max(0,math.min(#text,math.floor(tonumber(limit) or #text)))
+    local i,last=1,0
+    while i<=max do
+        local b=text:byte(i)
+        local n
+        if b<128 then n=1
+        elseif b>=194 and b<=223 then n=2
+        elseif b>=224 and b<=239 then n=3
+        elseif b>=240 and b<=244 then n=4
+        else break end
+        if i+n-1>max then break end
+        local valid=true
+        for j=i+1,i+n-1 do
+            local c=text:byte(j)
+            if c<128 or c>191 then valid=false break end
+        end
+        local second=text:byte(i+1)
+        if n>=3 and ((b==224 and second<160) or (b==237 and second>159) or
+            (b==240 and second<144) or (b==244 and second>143)) then valid=false end
+        if not valid then break end
+        last=i+n-1
+        i=last+1
+    end
+    return text:sub(1,last)
+end
+
+function UI.UTF8DropLast(text)
+    if #text==0 then return text end
+    local i=#text
+    while i>1 do
+        local b=text:byte(i)
+        if b<128 or b>191 then break end
+        i=i-1
+    end
+    return text:sub(1,i-1)
+end
