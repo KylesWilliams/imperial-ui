@@ -160,8 +160,7 @@ end
 UI.Toasts = UI.Toasts or {}
 function UI.Notify(message,kind,duration)
     local raw=tostring(message)
-    local text=raw:sub(1,120)
-    if #raw>120 then text=text:gsub("[\128-\191]*$", ""):sub(1,-2) end
+    local text=UI.UTF8Prefix(raw,120)
     text=text:gsub("[\r\n]", " ")
     if #UI.Toasts >= 5 then table.remove(UI.Toasts,1) end
     UI.Toasts[#UI.Toasts+1]={text=text,kind=kind,expires=RealTime()+math.Clamp(tonumber(duration) or 4,1,15)}
@@ -179,7 +178,7 @@ hook.Add("HUDPaint","ImperialUI.Toasts",function()
         surface.SetFont("ImperialUI.Body")
         local text=item.text
         -- Fit text to toast width without cutting UTF-8 bytes mid-character.
-        while #text>0 and surface.GetTextSize(text)>w-22 do text=text:gsub("[\128-\191]*$", ""):sub(1,-2) end
+        while #text>0 and surface.GetTextSize(text)>w-22 do text=UI.UTF8DropLast(text) end
         draw.SimpleText(text,"ImperialUI.Body",x+12,y+h/2,t.text,TEXT_ALIGN_LEFT,TEXT_ALIGN_CENTER)
     end
 end)
