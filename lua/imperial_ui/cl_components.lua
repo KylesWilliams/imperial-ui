@@ -109,6 +109,51 @@ function UI.ContextMenu(items)
     return menu
 end
 
+-- Native controls for common settings and data-driven panels.
+local CHECK={}
+function CHECK:Init()
+    self:SetFont("ImperialUI.Body")
+    self:SetText("Option")
+    self:SetTall(UI.Scale(32))
+end
+function CHECK:Think()
+    self:SetTextColor(UI.GetTheme().text)
+end
+vgui.Register("ImperialCheckbox",CHECK,"DCheckBoxLabel")
+
+local SLIDER={}
+function SLIDER:Init()
+    self:SetTall(UI.Scale(46))
+    self:SetMinMax(0,100)
+    self:SetDecimals(0)
+    self:SetText("Value")
+    self:SetValue(50)
+end
+function SLIDER:Think()
+    if IsValid(self.Label) then self.Label:SetTextColor(UI.GetTheme().text) end
+end
+vgui.Register("ImperialSlider",SLIDER,"DNumSlider")
+
+local TABS={}
+function TABS:Init()
+    self:SetFadeTime(0.12)
+end
+function TABS:Paint(w,h)
+    local t=UI.GetTheme()
+    draw.RoundedBox(8,0,0,w,h,t.panel)
+end
+vgui.Register("ImperialTabs",TABS,"DPropertySheet")
+
+local DATA={}
+function DATA:Init()
+    self:SetMultiSelect(false)
+    self:SetDataHeight(UI.Scale(28))
+end
+function DATA:Paint(w,h)
+    draw.RoundedBox(6,0,0,w,h,UI.GetTheme().panel)
+end
+vgui.Register("ImperialDataTable",DATA,"DListView")
+
 function UI.Frame(title,width,height)
     local frame=vgui.Create("DFrame")
     frame:SetSize(math.min(width or UI.Scale(600),ScrW()-16),math.min(height or UI.Scale(420),ScrH()-16))
