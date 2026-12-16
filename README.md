@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/KylesWilliams/imperial-ui/actions/workflows/lua.yml/badge.svg?branch=main)](https://github.com/KylesWilliams/imperial-ui/actions/workflows/lua.yml)
 
-**Development preview · v0.2.0 · MIT · Garry's Mod / GLua**
+**Development preview · v0.3.0 · MIT · Garry's Mod / GLua**
 
 A lightweight, dependency-free client-side VGUI component library for building consistent game interfaces. It provides a common theme and reusable widgets rather than forcing developers to rewrite paint functions for every panel.
 
@@ -56,3 +56,7 @@ See [TESTING.md](TESTING.md) for verified CI results and outstanding engine acce
 ## Form controls and context menus
 
 Create `ImperialTextInput` (extends DTextEntry) and `ImperialSelect` (extends DComboBox) with `vgui.Create`. Use their native APIs, including `GetValue`, `AddChoice` and `OnSelect`. `ImperialUI.ContextMenu({{label="Example",action=function() print("clicked") end}})` opens a native DermaMenu; an optional `disabled` flag and `icon` are supported. These controls are in the expanded scrollable demo. Runtime rendering and keyboard behavior still require a real GMod client.
+
+## Settings and data controls
+
+`ImperialCheckbox`, `ImperialSlider`, `ImperialTabs` and `ImperialDataTable` wrap native DCheckBoxLabel, DNumSlider, DPropertySheet and DListView. Use native methods such as SetChecked/GetChecked, SetMinMax, OnValueChanged, AddSheet, AddColumn and AddLine. Run `imperial_ui_controls` in the client console for a second interactive showcase. Native subcontrols may retain engine-default styling; in-game rendering and event behavior remain unverified.
