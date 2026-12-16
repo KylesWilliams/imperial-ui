@@ -25,3 +25,15 @@ UI.ActiveTheme="unknown"
 assert(UI.GetTheme()==UI.Themes.dark)
 UI.ActiveTheme="dark"
 print("Imperial UI edge-case tests passed")
+
+local turkish="Aş"
+assert(UI.UTF8Prefix(turkish,1)=="A")
+assert(UI.UTF8Prefix(turkish,2)=="A")
+assert(UI.UTF8Prefix(turkish,3)==turkish)
+assert(UI.UTF8DropLast(turkish)=="A")
+assert(UI.UTF8Prefix("A"..string.char(255),10)=="A")
+assert(UI.UTF8Prefix("A"..string.char(224,128,128),10)=="A")
+assert(UI.UTF8Prefix("😀",3)=="")
+assert(UI.UTF8Prefix("😀",4)=="😀")
+assert(UI.UTF8DropLast("😀")=="")
+print("UTF-8 text helpers passed")
