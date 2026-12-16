@@ -37,3 +37,17 @@ assert(UI.UTF8Prefix("😀",3)=="")
 assert(UI.UTF8Prefix("😀",4)=="😀")
 assert(UI.UTF8DropLast("😀")=="")
 print("UTF-8 text helpers passed")
+
+local palette={}
+for k,v in pairs(UI.Themes.dark) do palette[k]={r=v.r,g=v.g,b=v.b,a=v.a} end
+assert(UI.RegisterTheme("custom",palette))
+palette.accent.r=0
+assert(UI.Themes.custom.accent.r==UI.Themes.dark.accent.r)
+assert(not UI.RegisterTheme("custom",palette))
+assert(not UI.RegisterTheme("broken",{}))
+local x,y,w,h=UI.AnchorRect(1920,1080,240,72,"bottom_right",16)
+assert(x==1664 and y==992 and w==240 and h==72)
+x,y,w,h=UI.AnchorRect(100,80,240,72,"center",10)
+assert(x==10 and y==10 and w==80 and h==60)
+assert(not pcall(function() UI.AnchorRect(100,80,1,1,"invalid") end))
+print("Custom palette and anchored HUD layout tests passed")
