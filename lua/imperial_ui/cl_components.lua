@@ -61,6 +61,54 @@ function LABEL:UpdateColours() self:SetTextColor(UI.GetTheme().text) end
 function LABEL:Think() self:UpdateColours() end
 vgui.Register("ImperialLabel", LABEL, "DLabel")
 
+-- Native controls retain the engine's keyboard and mouse behavior.
+local ENTRY = {}
+function ENTRY:Init()
+    self:SetFont("ImperialUI.Body")
+    self:SetTall(UI.Scale(38))
+    self:SetUpdateOnType(true)
+end
+function ENTRY:Paint(w,h)
+    local t=UI.GetTheme()
+    draw.RoundedBox(6,0,0,w,h,self:HasFocus() and t.accent or t.border)
+    draw.RoundedBox(5,1,1,w-2,h-2,t.panel)
+    self:DrawTextEntryText(t.text,t.accent,t.text)
+end
+vgui.Register("ImperialTextInput",ENTRY,"DTextEntry")
+
+local SELECT = {}
+function SELECT:Init()
+    self:SetFont("ImperialUI.Body")
+    self:SetTall(UI.Scale(38))
+    self:SetSortItems(false)
+    self:SetValue("Select an option")
+end
+function SELECT:Paint(w,h)
+    local t=UI.GetTheme()
+    self:SetTextColor(t.text)
+    draw.RoundedBox(6,0,0,w,h,self:IsHovered() and t.accent or t.border)
+    draw.RoundedBox(5,1,1,w-2,h-2,t.panel)
+end
+vgui.Register("ImperialSelect",SELECT,"DComboBox")
+
+-- Native DermaMenu; callbacks stay in the client realm.
+function UI.ContextMenu(items)
+    assert(type(items)=="table" and #items<=50,"expected up to 50 menu entries")
+    for _,item in ipairs(items) do
+        assert(type(item)=="table" and type(item.label)=="string" and
+            type(item.action)=="function","invalid menu entry")
+    end
+    local menu=DermaMenu()
+    for _,item in ipairs(items) do
+        local action=item.action
+        local option=menu:AddOption(item.label,function() action() end)
+        if item.icon then option:SetIcon(item.icon) end
+        if item.disabled then option:SetEnabled(false) end
+    end
+    menu:Open()
+    return menu
+end
+
 function UI.Frame(title,width,height)
     local frame=vgui.Create("DFrame")
     frame:SetSize(math.min(width or UI.Scale(600),ScrW()-16),math.min(height or UI.Scale(420),ScrH()-16))
@@ -93,10 +141,16 @@ function UI.Confirm(title,message,onConfirm)
     controls:SetTall(UI.Scale(44))
     local yes=vgui.Create("ImperialButton",controls)
     yes:Dock(RIGHT) yes:SetWide(UI.Scale(110)) yes:SetText("Confirm")
-    yes.DoClick=function() frame:Close() if onConfirm then onConfirm() end end
+    local resolved=false
+    yes.DoClick=function()
+        if resolved then return end
+        resolved=true
+        frame:Close()
+        if onConfirm then onConfirm() end
+    end
     local no=vgui.Create("ImperialButton",controls)
     no:Dock(RIGHT) no:DockMargin(0,0,8,0) no:SetWide(UI.Scale(90))
-    no:SetVariant("secondary") no:SetText("Cancel") no.DoClick=function() frame:Close() end
+    no:SetVariant("secondary") no:SetText("Cancel") no.DoClick=function() resolved=true frame:Close() end
     local label=vgui.Create("ImperialLabel",frame)
     label:Dock(FILL) label:SetWrap(true) label:SetContentAlignment(7) label:SetText(tostring(message))
     return frame
