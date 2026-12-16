@@ -1,6 +1,6 @@
 ImperialUI = ImperialUI or {}
 local UI = ImperialUI
-UI.Version = "0.1.0"
+UI.Version = "0.2.0"
 UI.Themes = {
     dark = {background=Color(18,22,29), panel=Color(28,34,44), border=Color(53,63,78),
         text=Color(236,240,246), muted=Color(159,172,190), accent=Color(77,135,215),
